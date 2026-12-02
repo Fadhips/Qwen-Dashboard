@@ -1,0 +1,24 @@
+{
+  "name": "qwen-ai-usage-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted Qwen OpenAI-compatible API gateway and token usage dashboard",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node --watch src/server.js",
+    "admin:hash": "node scripts/password-hash.js",
+    "check": "node --check src/server.js && node --check src/db.js && node --check src/auth.js && node --check src/qwen.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

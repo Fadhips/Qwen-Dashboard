@@ -1,0 +1,23 @@
+[Unit]
+Description=Qwen AI Usage Dashboard and OpenAI-compatible API Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=qwenapi
+Group=qwenapi
+WorkingDirectory=/opt/qwen-ai-dashboard
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/qwen-ai-dashboard/.env
+ExecStart=/usr/bin/node /opt/qwen-ai-dashboard/src/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/qwen-ai-dashboard/data
+
+[Install]
+WantedBy=multi-user.target
